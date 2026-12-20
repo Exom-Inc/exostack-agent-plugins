@@ -1,0 +1,11 @@
+{
+  "name": "exostack",
+  "version": "0.1.0",
+  "description": "Connecte Claude à ExoStack (serveur MCP, connexion OAuth avec le compte ExoStack de l'usager) et lui apprend la première analyse d'une entreprise : importer les courriels, comprendre l'entreprise par ses courriels et son SharePoint, bâtir l'organigramme, les clients, les fournisseurs et les contacts, puis écrire la mémoire de l'entreprise.",
+  "author": {
+    "name": "Exom Inc"
+  },
+  "homepage": "https://exostack.cloud",
+  "repository": "https://github.com/Exom-Inc/exostack-claude-plugin",
+  "keywords": ["exostack", "erp", "mcp", "discovery", "memory"]
+}

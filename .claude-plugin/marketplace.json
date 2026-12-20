@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "exostack",
+  "description": "ExoStack pour Claude : le connecteur MCP d'ExoStack et ses recettes",
+  "owner": {
+    "name": "Exom Inc"
+  },
+  "plugins": [
+    {
+      "name": "exostack",
+      "description": "Connecte Claude à ExoStack (MCP, OAuth) et lui apprend la première analyse d'une entreprise : courriels, SharePoint, organigramme, clients, fournisseurs, contacts et mémoire",
+      "source": "./plugins/exostack",
+      "category": "productivity"
+    }
+  ]
+}

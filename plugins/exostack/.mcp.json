@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "exostack": {
+      "type": "http",
+      "url": "https://mcp.exostack.cloud/mcp",
+      "oauth": {
+        "clientId": "exostack-mcp"
+      }
+    }
+  }
+}

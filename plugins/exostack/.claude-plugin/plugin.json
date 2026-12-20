@@ -1,6 +1,6 @@
 {
   "name": "exostack",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Connects Claude to ExoStack (MCP server, OAuth sign-in with the user's own ExoStack account) and teaches it the first analysis of a company: import the mail, understand the company from its mail and SharePoint, build the org chart, customers, suppliers and contacts, then write the company's memory.",
   "author": {
     "name": "Exom Inc"

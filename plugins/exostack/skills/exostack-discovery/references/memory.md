@@ -32,7 +32,7 @@ The anchor id comes from `exostack_knowledge_lookup` or from a record; never gue
    the reason. Never decide for them. If they are not a curator, tell them to review the entries in "Rules and memory"
    in ExoStack.
 
-## Examples from a real discovery
+## Examples
 - The accounting firm (Supplier): "sends the monthly transaction list; receipts go in QBO › Receipts".
 - Task "Government remittances": "source deductions paid by the 15th of the month".
-- Organisation: "invoices paid by Swift: send the invoice and the proof of payment to the accountant".
+- Organisation: "invoices paid by international wire: send the invoice and the proof of payment to the accountant".

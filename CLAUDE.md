@@ -1,7 +1,9 @@
 # exostack-agent-plugins
 
 Dépôt PUBLIC d'Exom Inc : le plugin que les clients d'ExoStack installent dans leur Claude (Claude Code, Claude
-Desktop, claude.ai). Langue de travail : français. Modèle de structure : `claude-plugins-exostack` (privé, outils
+Desktop, claude.ai). Langue de travail : français. **Langue publiée : anglais par défaut** (README.md, skills,
+manifestes), français en plus pour le README (`README.fr.md`, tenu à jour en même temps) ; d'autres langues viendront.
+Les skills sont en anglais et répondent dans la langue de la personne. Modèle de structure : `claude-plugins-exostack` (privé, outils
 internes) ; rien de ce dépôt-là ne vient ici.
 
 ## Structure
@@ -33,4 +35,4 @@ bash scripts/package-skills.sh
   arguments viennent des politiques du MCP (`services/mcp_server/tools/policies/**` du dépôt de l'API).
 - **Version** : monter `version` dans `plugin.json` à chaque changement publié.
 - Source de la recette : les notes de chaque essai (`docs/superpowers/specs/2026-12-19-exostack-plugin-discovery-recipe.md`
-  du dépôt de l'API) ; une leçon d'essai devient une ligne du skill ou de `references/pieges.md`.
+  du dépôt de l'API) ; une leçon d'essai devient une ligne du skill ou de `references/pitfalls.md`.

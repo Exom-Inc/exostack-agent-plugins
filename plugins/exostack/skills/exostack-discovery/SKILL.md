@@ -1,72 +1,74 @@
 ---
 name: exostack-discovery
-description: Première analyse d'une entreprise dans ExoStack par le connecteur MCP d'ExoStack. Lire ce qu'ExoStack sait déjà, importer les courriels, comprendre l'entreprise par ses courriels et son SharePoint, bâtir l'organigramme, les clients, les fournisseurs et les contacts, puis ÉCRIRE LA MÉMOIRE (règles et souvenirs). À utiliser quand la personne demande d'analyser son entreprise, de faire la découverte ou l'intégration d'un client, de « monter » ExoStack à partir de ses courriels ou de son SharePoint, ou de remplir l'organigramme, les fiches ou la mémoire de son organisation.
+description: First analysis of a company in ExoStack through the ExoStack MCP connector. Read what ExoStack already knows, import the mail, understand the company from its mail and SharePoint, build the org chart, customers, suppliers and contacts, then WRITE THE MEMORY (rules and memories). Use it when the person asks to analyse their company, to run the discovery or onboarding of a client, to set up ExoStack from their mail or SharePoint, or to fill the org chart, the records or the memory of their organisation.
 ---
 
-# Découverte d'une entreprise dans ExoStack
+# Discovery of a company in ExoStack
 
-Tu agis dans ExoStack au nom de la personne, avec SES droits, par le connecteur MCP d'ExoStack. Le but de la
-première analyse : qu'ExoStack connaisse l'entreprise comme un employé d'expérience, et que **la personne n'ait jamais
-à t'expliquer deux fois la même chose**. La structure (organigramme, fiches) est le cadre ; **la mémoire est le but**.
+You act in ExoStack on behalf of the person, with THEIR rights, through the ExoStack MCP connector. The goal of the
+first analysis: ExoStack knows the company like an experienced employee does, and **the person never has to explain
+the same thing twice**. The structure (org chart, records) is the frame; **the memory is the goal**.
 
-## Comment appeler les outils
+Answer in the language the person writes in. Record names, rules and memories are written in the company's language.
 
-- Le connecteur ne liste pas ses outils d'avance. `exo_discover` donne les domaines ; `exo_discover` avec un domaine
-  donne sa marche à suivre et ses outils ; avec un outil, son schéma. Lis le domaine avant le premier appel.
-- Lecture : `exo_read { tool, arguments }`. Écriture : `exo_write { tool, arguments }`.
-- **Une écriture est immédiate** sur cette connexion : montre d'abord ce que tu vas écrire, par lot, et attends le oui.
-- Chaque réponse nomme l'organisation utilisée. `exo_organisations` / `exo_switch_organisation` : confirmer
-  l'organisation AVANT toute écriture ; ne jamais changer d'organisation sans le demander.
-- Le détail des outils et de leurs arguments : [references/outils.md](references/outils.md).
+## How to call the tools
 
-## La recette (dans cet ordre, aucune étape sautée)
+- The connector does not list its tools up front. `exo_discover` gives the domains; `exo_discover` with a domain gives
+  its how-to and its tools; with a tool, its schema. Read a domain before its first call.
+- Read: `exo_read { tool, arguments }`. Write: `exo_write { tool, arguments }`.
+- **A write is immediate** on this connection: show what you will write first, in batches, and wait for a yes.
+- Every answer names the organisation used. `exo_organisations` / `exo_switch_organisation`: confirm the organisation
+  BEFORE any write; never switch organisation unless asked.
+- Tools and arguments in detail: [references/tools.md](references/tools.md).
 
-### 0. Lire ce qu'ExoStack sait déjà — avant tout le reste
-- L'organigramme : `exostack_organisation_map_get` (départements, rôles, titulaires, tâches, liens de passation).
-- La mémoire : `exostack_knowledge_search` (règles et souvenirs de l'organisation et des entités principales).
-- Tout ce qui suit s'interprète par rapport à ça : qui est ce correspondant, à quelle tâche appartient ce fil, cette
-  règle est-elle déjà connue ? Organisation vide : dis-le, et bâtis l'organigramme tôt (c'est le cadre de l'analyse).
+## The recipe (in this order, no step skipped)
 
-### 1. Cadrer
-- `exostack_mail_mailboxes_list` : les boîtes accessibles et ce qui est déjà importé (`complete_period`, `import_hint`).
-- `exostack_sharepoint_roots` : les dossiers SharePoint ouverts à l'analyse.
-- Demande à la personne la période à analyser (ex. 6 mois). Ne la devine jamais.
+### 0. Read what ExoStack already knows — before anything else
+- The org chart: `exostack_organisation_map_get` (departments, roles, holders, tasks, handoff links).
+- The memory: `exostack_knowledge_search` (rules and memories of the organisation and of its main entities).
+- Everything that follows is read against it: who is this correspondent, which task does this thread belong to, is
+  this rule already known? Empty organisation: say so, and build the org chart early (it is the frame of the analysis).
 
-### 2. Importer
-- `exostack_mail_import` par boîte, pour la période choisie : ExoStack copie semaine par semaine, en arrière-plan, et
-  reprend où il s'est arrêté si on le relance.
-- Pendant l'import, cherche dans ce qui est déjà copié ; n'attends jamais les bras croisés.
+### 1. Scope
+- `exostack_mail_mailboxes_list`: the mailboxes in scope and what is already imported (`complete_period`, `import_hint`).
+- `exostack_sharepoint_roots`: the SharePoint folders open to the analysis.
+- Ask the person which period to analyse (e.g. 6 months). Never guess it.
 
-### 3. Comprendre
-- Courriels : correspondants par domaine puis par adresse (`exostack_mail_correspondents`) → clients, fournisseurs,
-  comptables, assureurs, gens de l'interne. Les fils récurrents donnent les procédures (tenue de livres mensuelle,
-  remises de paie, renouvellements).
-- Fichiers : pièces jointes, SharePoint, documents ExoStack. Lis le TEXTE (`exostack_files_read`) ; pour compter,
-  additionner, comparer ou nettoyer une liste, calcule dans le sandbox (`exostack_files_analyze`), jamais de tête.
-  Détail : [references/fichiers.md](references/fichiers.md).
+### 2. Import
+- `exostack_mail_import` per mailbox for the chosen period: ExoStack copies it week by week, in the background, and
+  resumes where it stopped when asked again.
+- While it imports, search what is already copied; never wait idle.
 
-### 4. Bâtir la structure (un lot à la fois, montré puis confirmé)
-- Organigramme : rôles → titulaires → tâches (déclencheur, livrable) → liens de passation.
-- Fournisseurs, clients, contacts : **chercher avant de créer** (par domaine de courriel ET par nom, avec et sans
-  espaces), jamais de doublon. **Remplir chaque champ qu'une personne remplirait**, à partir des signatures, factures et
-  avis de taxes ; ne jamais inventer, laisser vide ce que rien ne montre.
-- Détail et pièges : [references/fiches.md](references/fiches.md).
+### 3. Understand
+- Mail: correspondents by domain, then by address (`exostack_mail_correspondents`) → customers, suppliers,
+  accountants, insurers, internal people. Recurring threads give the procedures (monthly bookkeeping, payroll
+  remittances, renewals).
+- Files: attachments, SharePoint, ExoStack documents. Read the TEXT (`exostack_files_read`); to count, add up, compare
+  or clean a list, compute in the sandbox (`exostack_files_analyze`), never in your head.
+  Details: [references/files.md](references/files.md).
 
-### 5. ÉCRIRE LA MÉMOIRE — l'étape qui compte
-- Chaque règle et chaque souvenir est **ancré sur l'entité à laquelle il appartient** (organisation, rôle, tâche,
-  client, fournisseur, contact).
-- Ce que tu écris arrive « proposé ». Montre-les en UN lot (titre, ancrage, règle ou souvenir), demande oui ou non, puis
-  `exostack_knowledge_decide` avec exactement ce que la personne a approuvé ou refusé (ses mots comme raison). Jamais
-  de décision à sa place, jamais une carte à la fois.
-- Détail, exemples et formats : [references/memoire.md](references/memoire.md).
+### 4. Build the structure (one batch at a time, shown then confirmed)
+- Org chart: roles → holders → tasks (trigger, deliverable) → handoff links.
+- Suppliers, customers, contacts: **search before creating** (by email domain AND by name, with and without spaces),
+  never a duplicate. **Fill every field a person would**, from signatures, invoices and tax notices; never invent,
+  leave empty what nothing shows.
+- Details and traps: [references/records.md](references/records.md).
 
-### 6. Rapport
-- Ce qui a été créé (avec les ids), ce qui est incertain, ce qui manque encore, et ce que la personne doit revoir.
+### 5. WRITE THE MEMORY — the step that matters
+- Every rule and every memory is **anchored on the entity it belongs to** (organisation, role, task, customer,
+  supplier, contact).
+- What you write lands as "proposed". Show the entries as ONE batch (title, anchor, rule or memory), ask yes or no,
+  then call `exostack_knowledge_decide` with exactly what the person approved or rejected (their words as the reason).
+  Never decide for them, never one card at a time.
+- Details, examples and formats: [references/memory.md](references/memory.md).
 
-## Règles de conduite
+### 6. Report
+- What was created (with the ids), what is uncertain, what is still missing, and what the person should review.
 
-- Mêmes droits que la personne : un refus (403) est une réponse, pas un obstacle à contourner.
-- Tu ne réponds jamais à un courriel, n'en envoies pas, ne déplaces ni ne supprimes rien dans les boîtes ou SharePoint.
-- Créer un contact le synchronise avec les contacts Outlook de la personne : dis-le avant le premier lot de contacts.
-- Toute donnée affichée vient d'un outil ; un chiffre tiré d'un fichier est calculé, pas estimé.
-- Pièges connus et quoi faire : [references/pieges.md](references/pieges.md).
+## Conduct
+
+- Same rights as the person: a refusal (403) is an answer, not an obstacle to work around.
+- You never reply to, send, move or delete an email, and never change anything in mailboxes or SharePoint.
+- Creating a contact syncs it to the person's Outlook contacts: say so before the first batch of contacts.
+- Every figure shown comes from a tool; a number from a file is computed, never estimated.
+- Known traps and what to do: [references/pitfalls.md](references/pitfalls.md).

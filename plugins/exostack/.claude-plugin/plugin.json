@@ -1,11 +1,17 @@
 {
   "name": "exostack",
-  "version": "0.1.0",
-  "description": "Connecte Claude à ExoStack (serveur MCP, connexion OAuth avec le compte ExoStack de l'usager) et lui apprend la première analyse d'une entreprise : importer les courriels, comprendre l'entreprise par ses courriels et son SharePoint, bâtir l'organigramme, les clients, les fournisseurs et les contacts, puis écrire la mémoire de l'entreprise.",
+  "version": "0.2.0",
+  "description": "Connects Claude to ExoStack (MCP server, OAuth sign-in with the user's own ExoStack account) and teaches it the first analysis of a company: import the mail, understand the company from its mail and SharePoint, build the org chart, customers, suppliers and contacts, then write the company's memory.",
   "author": {
     "name": "Exom Inc"
   },
   "homepage": "https://exostack.cloud",
   "repository": "https://github.com/Exom-Inc/exostack-agent-plugins",
-  "keywords": ["exostack", "erp", "mcp", "discovery", "memory"]
+  "keywords": [
+    "exostack",
+    "erp",
+    "mcp",
+    "discovery",
+    "memory"
+  ]
 }

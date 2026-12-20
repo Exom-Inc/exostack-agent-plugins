@@ -1,4 +1,4 @@
-# exostack-claude-plugin
+# exostack-agent-plugins
 
 Dépôt PUBLIC d'Exom Inc : le plugin que les clients d'ExoStack installent dans leur Claude (Claude Code, Claude
 Desktop, claude.ai). Langue de travail : français. Modèle de structure : `claude-plugins-exostack` (privé, outils

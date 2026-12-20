@@ -18,12 +18,12 @@ déplace rien dans vos boîtes ni dans SharePoint.
 
 ### Claude Desktop et claude.ai (une fois pour les deux, et pour Claude Code sur le même compte)
 1. Menu **Customize** › onglet **Plugins** › **Add** › **Add marketplace** › **Add from a repository**.
-2. Entrer `Exom-Inc/exostack-claude-plugin`, puis ajouter le plugin **exostack**.
+2. Entrer `Exom-Inc/exostack-agent-plugins`, puis ajouter le plugin **exostack**.
 3. À la première utilisation, se connecter avec son compte ExoStack.
 
 ### Claude Code
 ```
-/plugin marketplace add Exom-Inc/exostack-claude-plugin
+/plugin marketplace add Exom-Inc/exostack-agent-plugins
 /plugin install exostack@exostack
 ```
 
